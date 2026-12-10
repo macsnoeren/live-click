@@ -58,6 +58,10 @@
 #     layer — and it is where a developer puts a Mollie key.
 #   - the .md files, LICENSE, the project's own docker-compose.yml and Dockerfile.
 FROM php:8.3-apache
+# Every Debian package of the base brought to the build day's security fixes:
+# the tag is rebuilt upstream only now and then. The deployment pulls the base
+# fresh before each build, so this layer is not cached forever.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 # pdo_sqlite is the one extension the application needs that this base image
 # does not have compiled in; curl (song search, Mollie), openssl (TOTP, tokens)
